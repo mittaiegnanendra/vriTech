@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VriLearn – Learn Smart, Grow Fast</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4f46e5;        /* Indigo */
+      --secondary: #f97316;      /* Orange */
+      --accent: #06b6d4;         /* NYC Cyan */
+      --success: #22c55e;        /* Fresh Green */
+      --dark: #111827;
+      --light: #f9fafc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 8%;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .logo span { color: var(--secondary); }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 8%;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      max-width: 520px;
+      animation: fadeInLeft 1s ease;
+    }
+
+    .hero-text h1 {
+      font-size: 42px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+
+    .hero-text span {
+      color: var(--secondary);
+    }
+
+    .hero-text p {
+      margin-bottom: 24px;
+      color: #555;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .btn.orange {
+      background: var(--secondary);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .hero-img {
+      animation: fadeInRight 1s ease;
+    }
+
+    .hero-img img {
+      width: 380px;
+      max-width: 100%;
+    }
+
+    /* Stats */
+    .stats {
+      padding: 50px 8%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .stat-box h3 {
+      font-size: 34px;
+      color: var(--secondary);
+    }
+
+    /* Features */
+    .features {
+      padding: 70px 8%;
+      background: #ffffff;
+    }
+
+    .features h2 {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 32px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: var(--light);
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      border-top: 4px solid var(--secondary);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .feature-card i {
+      font-size: 36px;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    /* Courses */
+    .courses {
+      padding: 70px 8%;
+      background: var(--light);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+
+    .course-card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 70px 8%;
+      background: #fff;
+      text-align: center;
+    }
+
+    .testimonial {
+      max-width: 600px;
+      margin: auto;
+      font-style: italic;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 70px 8%;
+      text-align: center;
+      background: var(--primary); /* solid color, no gradient */
+      color: #fff;
+    }
+
+    .cta h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 30px 8%;
+      text-align: center;
+      background: #0f172a; /* deep navy */
+      color: #c7d2fe; /* soft indigo text */
+      font-size: 14px;
+      border-top: 4px solid var(--accent); /* cyan accent */ /* orange accent */
+    }
+
+    footer span {
+      color: var(--secondary); /* orange highlight */
+      font-weight: 600;
+    }
+
+    footer .socials {
+      margin-top: 12px;
+    }
+
+    footer .socials i {
+      margin: 0 10px;
+      color: #94a3b8; /* muted gray */
+      cursor: pointer;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    footer .socials i:hover {
+      color: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    /* Animations */
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hero { text-align: center; }
+      .hero-text h1 { font-size: 34px; }
+      .hero-img { margin-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Vri<span>Learn</span></div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Courses</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Learn Smarter with <span>VriLearn</span></h1>
+      <p>An EdTech platform designed to help students and professionals learn skills faster with real-world examples.</p>
+      <button class="btn orange">Get Started</button>
+    </div>
+    <div class="hero-img">
+      <img src="https://illustrations.popsy.co/gray/online-learning.svg" alt="Learning">
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-box"><h3>50K+</h3><p>Students</p></div>
+    <div class="stat-box"><h3>100+</h3><p>Courses</p></div>
+    <div class="stat-box"><h3>200+</h3><p>Mentors</p></div>
+  </section>
+
+  <section class="features">
+    <h2>Why Choose VriLearn?</h2>
+    <div class="feature-grid">
+      <div class="feature-card"><i class="fas fa-laptop-code"></i><h3>Practical Learning</h3><p>Hands-on projects</p></div>
+      <div class="feature-card"><i class="fas fa-user-graduate"></i><h3>Expert Mentors</h3><p>Industry experts</p></div>
+      <div class="feature-card"><i class="fas fa-clock"></i><h3>Flexible</h3><p>Anytime learning</p></div>
+      <div class="feature-card"><i class="fas fa-certificate"></i><h3>Certificates</h3><p>Career boost</p></div>
+    </div>
+  </section>
+
+  <section class="courses">
+    <h2>Popular Courses</h2>
+    <div class="course-grid">
+      <div class="course-card">Java Full Stack</div>
+      <div class="course-card">Python & AI</div>
+      <div class="course-card">Web Development</div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2>What Students Say</h2>
+    <p class="testimonial">"VriLearn helped me crack my first tech job with confidence!"</p>
+  </section>
+
+  <!-- Learning Path -->
+  <section class="features">
+    <h2>Learning Path @ VriLearn</h2>
+    <div class="feature-grid">
+      <div class="feature-card"><i class="fas fa-seedling"></i><h3>Beginner</h3><p>Strong fundamentals & basics</p></div>
+      <div class="feature-card"><i class="fas fa-chart-line"></i><h3>Intermediate</h3><p>Projects & real use cases</p></div>
+      <div class="feature-card"><i class="fas fa-rocket"></i><h3>Advanced</h3><p>Industry-level mastery</p></div>
+    </div>
+  </section>
+
+  <!-- Mentors -->
+  <section class="courses">
+    <h2>Meet Our Mentors</h2>
+    <div class="course-grid">
+      <div class="course-card">👨‍💻 Senior Software Engineer</div>
+      <div class="course-card">👩‍🏫 Data Science Expert</div>
+      <div class="course-card">🧠 AI & Cloud Architect</div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="features">
+    <h2>Simple Pricing</h2>
+    <div class="feature-grid">
+      <div class="feature-card"><h3>Free</h3><p>Basics access</p><p>₹0</p></div>
+      <div class="feature-card"><h3>Pro</h3><p>All courses + projects</p><p>₹999</p></div>
+      <div class="feature-card"><h3>Premium</h3><p>Mentor support</p><p>₹1999</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="testimonials">
+    <h2>Frequently Asked Questions</h2>
+    <p><strong>❓ Is VriLearn beginner friendly?</strong><br>Yes, we start from basics.</p><br>
+    <p><strong>❓ Do I get certificates?</strong><br>Yes, after course completion.</p>
+  </section>
+
+  <!-- How It Works -->
+  <section class="features">
+    <h2>How VriLearn Works</h2>
+    <div class="feature-grid">
+      <div class="feature-card"><i class="fas fa-user-plus"></i><h3>Sign Up</h3><p>Create your free account</p></div>
+      <div class="feature-card"><i class="fas fa-book-open"></i><h3>Choose Course</h3><p>Select your learning path</p></div>
+      <div class="feature-card"><i class="fas fa-code"></i><h3>Practice</h3><p>Hands-on projects</p></div>
+      <div class="feature-card"><i class="fas fa-briefcase"></i><h3>Get Job Ready</h3><p>Career-focused learning</p></div>
+    </div>
+  </section>
+
+  <!-- Tools & Technologies -->
+  <section class="courses">
+    <h2>Tools & Technologies</h2>
+    <div class="course-grid">
+      <div class="course-card">Java</div>
+      <div class="course-card">Python</div>
+      <div class="course-card">React</div>
+      <div class="course-card">Cloud & AI</div>
+    </div>
+  </section>
+
+  <!-- Blog / Resources -->
+  <section class="features">
+    <h2>Blogs & Resources</h2>
+    <div class="feature-grid">
+      <div class="feature-card"><h3>Career Tips</h3><p>Guides for freshers</p></div>
+      <div class="feature-card"><h3>Tech Articles</h3><p>Latest trends</p></div>
+      <div class="feature-card"><h3>Interview Prep</h3><p>Q&A and mock tests</p></div>
+    </div>
+  </section>
+
+  <!-- App Download -->
+  <section class="cta">
+    <h2>Learn On The Go</h2>
+    <p>Download the VriLearn mobile app</p><br>
+    <button class="btn orange">Android</button>
+    <button class="btn">iOS</button>
+  </section>
+
+  <section class="cta">
+    <h2>Start Your Learning Journey Today</h2>
+    <button class="btn">Join VriLearn</button>
+  </section>
+
+  <footer>
+    <p>© 2026 <span>VriLearn</span> EdTech. All rights reserved.</p>
+    <div class="socials">
+      <i class="fab fa-linkedin"></i>
+      <i class="fab fa-youtube"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-twitter"></i>
+    </div>
+  </footer>
+
+</body>
+</html>
